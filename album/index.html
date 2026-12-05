@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-fun: a shared album you open again and again
+   IDEA a scrapbook shelf: each moment is a little stack of polaroids, plus a photo booth and a quiz
+   PICTURE a drifting wall of polaroids across the top, then the albums as photo stacks
+   COLOUR blush paper, maroon ink, basket-green accent, same as the surprise page
+   TYPE Shrikhand titles, Nunito text, Caveat handwriting
+   LAYOUT drifting strip full width; title and three game buttons; album grid by college year */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdeef2,#22101a);--ink:light-dark(#3d0d21,#fbe6ee);--soft:light-dark(#7a4a5c,#d9b3c2);
+--m:light-dark(#8c1d45,#ff8fb1);--g:light-dark(#139447,#4fd88a);--band:light-dark(#f7dbe3,#2f1623);
+--paper:#fffdfb;--pink:#ff5c9a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3.t{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0;color:var(--m);text-wrap:balance}
+h1{font-size:clamp(52px,9vw,104px)}
+h2{font-size:clamp(30px,4.4vw,44px)}
+.hand{font-family:Caveat,cursive}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--m);color:var(--bg);font-weight:800;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn.alt{background:transparent;color:var(--m);box-shadow:inset 0 0 0 2px var(--m)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+
+/* drifting strip */
+.drift{overflow:hidden;padding:34px 0 18px;background:var(--band);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lane{display:flex;gap:22px;width:max-content;animation:go 140s linear infinite}
+.lane.b{animation-duration:170s;animation-direction:reverse;margin-top:22px;padding-left:80px}
+.drift:hover .lane{animation-play-state:paused}
+@keyframes go{to{transform:translateX(-50%)}}
+.mini{flex:none;width:clamp(110px,13vw,150px);background:var(--paper);padding:7px 7px 22px;border-radius:3px;box-shadow:0 8px 18px -10px rgba(60,10,30,.55);border:0;cursor:zoom-in}
+.mini:nth-child(3n){transform:rotate(-4deg)}.mini:nth-child(3n+1){transform:rotate(3deg)}.mini:nth-child(3n+2){transform:rotate(-1deg)}
+.mini img{aspect-ratio:1;object-fit:cover;width:100%;background:#eee}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.top p{margin:12px 0 0;color:var(--soft);font-size:18px;max-width:52ch}
+.top b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* albums */
+.grp{margin-top:44px}
+.grp h2{display:flex;align-items:baseline;gap:14px}
+.grp h2 small{font:600 16px Nunito,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:40px 30px;margin-top:26px}
+.card{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block}
+.stack{position:relative;aspect-ratio:1/1.08;margin:6px 8px 14px}
+.stack span{position:absolute;inset:0;background:var(--paper);padding:8px 8px 34px;border-radius:3px;box-shadow:0 10px 22px -12px rgba(60,10,30,.55);transition:transform .25s}
+.stack span img{width:100%;height:100%;object-fit:cover;background:#eee}
+.stack span:nth-child(1){transform:rotate(-7deg) translate(-6px,4px)}
+.stack span:nth-child(2){transform:rotate(5deg) translate(6px,2px)}
+.stack span:nth-child(3){transform:rotate(-1deg)}
+.stack span:nth-child(3)::after{content:attr(data-c);position:absolute;left:10px;right:10px;bottom:6px;font:700 21px Caveat,cursive;color:#3d0d21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover .stack span:nth-child(1){transform:rotate(-12deg) translate(-16px,2px)}
+.card:hover .stack span:nth-child(2){transform:rotate(10deg) translate(16px,0)}
+.card h3{margin:0;font-size:19px;font-weight:800}
+.card p{margin:2px 0 0;color:var(--soft);font-size:15px}
+
+/* album page */
+#album[hidden]{display:none}
+#album{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}
+.ahead{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--m) 18%,transparent)}
+.ahead h2{font-size:clamp(24px,3.4vw,34px)}
+.ahead p{margin:0;color:var(--soft);font-size:15px}
+.back{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--m);color:var(--bg);font-weight:800;font-size:20px;cursor:pointer}
+.ahead .btn{margin-left:auto;flex:none}
+.mason{columns:4 220px;column-gap:16px;padding:22px max(5vw,16px) 60px}
+.ph{display:block;width:100%;margin:0 0 16px;break-inside:avoid;border:0;padding:6px;background:var(--paper);border-radius:3px;cursor:zoom-in;position:relative;box-shadow:0 6px 16px -10px rgba(60,10,30,.5)}
+.ph img{width:100%;height:auto;background:#eee}
+.ph.v::after{content:"▶";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:20px}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;color:#fff;max-width:100vw;max-height:100vh;width:100vw;height:100%}
+dialog::backdrop{background:rgba(20,4,12,.92)}
+.view{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:10px max(3vw,10px) 16px}
+.vbar{display:flex;align-items:center;gap:12px;min-height:50px}
+.vbar .lbl{font:700 24px Caveat,cursive;flex:1}
+.x{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#3d0d21;font-weight:800;font-size:18px;cursor:pointer;flex:none}
+.stage{min-height:0;position:relative}
+.stage img,.stage video{position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;object-fit:contain;border:8px solid #fff;border-radius:4px;background:#111}
+.nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#3d0d21;font-size:22px;font-weight:800;cursor:pointer}
+.nav.l{left:0}.nav.r{right:0}
+.vfoot{display:flex;justify-content:center;gap:10px;padding-top:12px;flex-wrap:wrap}
+.vfoot .btn{background:#fff;color:#8c1d45}
+.vfoot .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+/* game */
+.game{max-width:640px;margin:0 auto;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:10px 16px 18px;gap:12px}
+.gimg{min-height:0;position:relative}
+.gimg img{position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;border:8px solid #fff;border-radius:4px;object-fit:contain}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:800;cursor:pointer;padding:8px 10px}
+.opt.ok{background:#139447;border-color:#139447}
+.opt.no{background:#c2185b;border-color:#c2185b}
+.score{font:700 24px Caveat,cursive}
+.end{text-align:center;align-self:center}
+.end .big{font:400 clamp(48px,10vw,80px) Shrikhand,serif;color:#ff8fb1;line-height:1}
+
+/* booth */
+.booth{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:10px 16px 18px;gap:10px;max-width:520px;margin:0 auto}
+.strip{min-height:0;position:relative}
+.strip canvas{position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;box-shadow:0 16px 40px rgba(0,0,0,.5);transform:rotate(-2deg)}
+
+footer{text-align:center;padding:30px 16px 40px;color:var(--soft);font-size:14px}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.nav{display:none}.ahead .btn{display:none}}
+@media(prefers-reduced-motion:reduce){.lane{animation:none}.btn,.stack span{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="drift" aria-label="A few of our photos"><div class="lane" id="lane1"></div><div class="lane b" id="lane2"></div></div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1></h1>
+        <p id="stats">All our photos, in one place.</p>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" id="bShuffle">Shuffle a memory</button>
+        <button class="btn alt" type="button" id="bGame">Guess the moment</button>
+        <button class="btn alt" type="button" id="bBooth">Photo booth</button>
+      </div>
+    </div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<footer>Tap any album to open it. Use ← → or swipe to flip through photos.<br><button type="button" id="lockBtn" hidden style="margin-top:10px;background:none;border:0;color:var(--m);font-weight:800;cursor:pointer;text-decoration:underline;min-height:44px">Lock this device</button></footer>
+
+<div id="album" hidden>
+  <div class="ahead">
+    <button class="back" type="button" id="aBack" aria-label="Back to all albums">←</button>
+    <div><h2 id="aTitle"></h2><p id="aSub"></p></div>
+    <button class="btn alt" type="button" id="aPlay">Slideshow</button>
+  </div>
+  <div class="mason" id="aGrid"></div>
+</div>
+
+<dialog id="dView">
+  <div class="view">
+    <div class="vbar"><div class="lbl" id="vLbl"></div><button class="x" type="button" id="vX" aria-label="Close">✕</button></div>
+    <div class="stage" id="vStage"></div>
+    <div class="vfoot" id="vFoot"></div>
+  </div>
+</dialog>
+
+<dialog id="dGame"><div class="game" id="game"></div></dialog>
+
+<dialog id="dBooth">
+  <div class="booth">
+    <div class="vbar"><div class="lbl">Photo booth</div><button class="x" type="button" id="bX" aria-label="Close">✕</button></div>
+    <div class="strip"><canvas id="cv" width="600" height="1960"></canvas></div>
+    <div class="vfoot"><button class="btn" type="button" id="bAgain">New strip</button><button class="btn alt" type="button" id="bSave">Save strip</button></div>
+  </div>
+</dialog>
+
+<script>window.LOCKED=true</script><script src="../lock.js"></script>
+<script>
+{
+/* photos load through getURL: plain files locally, decrypted blobs on the locked site */
+const SRC = new Map();
+const getURL = p => {
+  if (!window.LOCKED) return Promise.resolve(p);
+  if (!SRC.has(p)) SRC.set(p, Lock.fetchURL(p.replace(/\.(jpg|mp4)$/, '.bin'), p.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg'));
+  return SRC.get(p);
+};
+const fill = el => getURL(el.dataset.s).then(u => { el.src = u; }).catch(() => {});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), {rootMargin: '500px'});
+const watch = el => el.closest('.stage,.gimg,.drift') ? fill(el) : io.observe(el);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+  if (n.nodeType !== 1) return;
+  if (n.dataset && n.dataset.s) watch(n);
+  n.querySelectorAll && n.querySelectorAll('[data-s]').forEach(watch);
+}))).observe(document.body, {childList: true, subtree: true});
+
+const boot = D => {
+const A = Array.isArray(D) ? D : D.albums;
+const h1 = document.querySelector('h1');
+if (!Array.isArray(D) && D.name) h1.textContent = D.name;
+const NAME = h1.textContent;
+const COVERS = window.COVERS || {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const th = (a, it) => `t/${a.id}/${it.n}.jpg`;
+const full = (a, it) => it.k === 'v' ? `v/${a.id}/${it.n}.mp4` : `p/${a.id}/${it.n}.jpg`;
+const all = A.flatMap(a => a.items.map((it, i) => ({a, it, i})));
+const photos = all.filter(x => x.it.k === 'p');
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = arr => { const b = arr.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const byId = Object.fromEntries(A.map(a => [a.id, a]));
+
+/* stats */
+const nV = all.length - photos.length;
+document.getElementById('stats').innerHTML = `<b>${photos.length}</b> photos, <b>${nV}</b> videos and <b>${A.length}</b> moments, from day one to now. Pick an album, or play.`;
+
+/* drifting lanes */
+const pick = shuffle(photos.filter(x => x.a.group !== 'Extras')).slice(0, 36);
+const mini = x => `<button class="mini" type="button" data-a="${x.a.id}" data-i="${x.i}"><img data-s="${th(x.a, x.it)}" alt=""></button>`;
+const half = [pick.slice(0, 18), pick.slice(18)];
+['lane1', 'lane2'].forEach((id, k) => { const h = half[k].map(mini).join(''); document.getElementById(id).innerHTML = h + h; });
+
+/* album cards */
+const coverItems = a => {
+  const ps = a.items.map((it, i) => ({it, i})).filter(x => x.it.k === 'p');
+  const pref = a.covers || COVERS[a.id] || [];
+  const chosen = pref.map(n => ps.find(x => x.it.n === n)).filter(Boolean);
+  for (const x of ps) { if (chosen.length >= 3) break; if (!chosen.includes(x)) chosen.push(x); }
+  while (chosen.length < 3 && a.items.length) chosen.push({it: a.items[0], i: 0});
+  return chosen.slice(0, 3).reverse();
+};
+const groups = [...new Set(A.map(a => a.group))];
+document.getElementById('groups').innerHTML = groups.map(g => {
+  const as = A.filter(a => a.group === g);
+  const n = as.reduce((s, a) => s + a.items.length, 0);
+  return `<div class="grp"><h2>${esc(g)} <small>${as.length} albums · ${n} memories</small></h2><div class="grid">${as.map(a => {
+    const cs = coverItems(a);
+    return `<button class="card" type="button" data-open="${a.id}"><div class="stack">${cs.map((c, k) => `<span${k === 2 ? ` data-c="${esc(a.title)}"` : ''}><img data-s="${th(a, c.it)}" alt=""></span>`).join('')}</div>
+      <h3>${esc(a.title)}</h3><p>${a.when ? esc(a.when) + ' · ' : ''}${a.items.length} ${a.items.length === 1 ? 'memory' : 'memories'}</p></button>`;
+  }).join('')}</div></div>`;
+}).join('');
+
+/* album page with hash routing */
+const album = document.getElementById('album');
+let cur = null;
+function openAlbum(id) {
+  const a = byId[id]; if (!a) return closeAlbum();
+  cur = a;
+  document.getElementById('aTitle').textContent = a.title;
+  document.getElementById('aSub').textContent = [a.when, a.blurb, a.items.length + ' memories'].filter(Boolean).join(' · ');
+  document.getElementById('aGrid').innerHTML = a.items.map((it, i) =>
+    `<button class="ph${it.k === 'v' ? ' v' : ''}" type="button" data-a="${a.id}" data-i="${i}"><img data-s="${th(a, it)}" width="${it.w}" height="${it.h}" alt=""></button>`).join('');
+  album.hidden = false; album.scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+function closeAlbum() { album.hidden = true; cur = null; document.body.style.overflow = ''; }
+function route() { const h = location.hash.slice(1); h.startsWith('a-') ? openAlbum(h.slice(2)) : closeAlbum(); }
+addEventListener('hashchange', route);
+document.getElementById('aBack').addEventListener('click', () => { if (history.length > 1 && location.hash) history.back(); else { location.hash = ''; } });
+
+/* viewer */
+const dV = document.getElementById('dView'), stage = document.getElementById('vStage'), lbl = document.getElementById('vLbl'), foot = document.getElementById('vFoot');
+let vs = {list: [], pos: 0, mode: 'album', timer: null};
+function show() {
+  const x = vs.list[vs.pos]; if (!x) return;
+  const src = full(x.a, x.it);
+  stage.innerHTML = (x.it.k === 'v' ? `<video data-s="${src}" controls autoplay playsinline></video>` : `<img data-s="${src}" alt="">`) +
+    (vs.mode === 'album' ? `<button class="nav l" type="button" data-nav="-1" aria-label="Previous">‹</button><button class="nav r" type="button" data-nav="1" aria-label="Next">›</button>` : '');
+  lbl.textContent = vs.mode === 'shuffle' ? `Remember this? ${x.a.title}${x.a.when ? ', ' + x.a.when : ''}` : `${x.a.title} · ${vs.pos + 1} of ${vs.list.length}`;
+  foot.innerHTML = vs.mode === 'shuffle'
+    ? `<button class="btn" type="button" data-nav="1">Another one</button><button class="btn alt" type="button" data-goto="${x.a.id}">Open this album</button>`
+    : `<button class="btn alt" type="button" id="vPlay">${vs.timer ? 'Pause' : 'Slideshow'}</button>`;
+  const n = vs.list[(vs.pos + 1) % vs.list.length]; if (n && n.it.k === 'p') getURL(full(n.a, n.it));
+}
+function step(d) {
+  if (vs.mode === 'shuffle') { vs.pos = rnd(vs.list.length); } else { vs.pos = (vs.pos + d + vs.list.length) % vs.list.length; }
+  show();
+}
+function stopTimer() { clearInterval(vs.timer); vs.timer = null; }
+function openViewer(list, pos, mode) { stopTimer(); vs.list = list; vs.pos = pos; vs.mode = mode; show(); if (!dV.open) dV.showModal(); }
+function play() { if (vs.timer) { stopTimer(); show(); return; } vs.timer = setInterval(() => step(1), 3500); show(); }
+dV.addEventListener('close', () => { stopTimer(); stage.innerHTML = ''; });
+document.getElementById('vX').addEventListener('click', () => dV.close());
+dV.addEventListener('click', e => {
+  const n = e.target.closest('[data-nav]'); if (n) { stopTimer(); step(+n.dataset.nav); return; }
+  const g = e.target.closest('[data-goto]'); if (g) { dV.close(); location.hash = 'a-' + g.dataset.goto; return; }
+  if (e.target.id === 'vPlay') play();
+});
+let tx = null;
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+stage.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) { stopTimer(); step(dx < 0 ? 1 : -1); } });
+addEventListener('keydown', e => { if (!dV.open) return; if (e.key === 'ArrowRight') { stopTimer(); step(1); } if (e.key === 'ArrowLeft') { stopTimer(); step(-1); } });
+
+const albumList = a => a.items.map((it, i) => ({a, it, i}));
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-open]'); if (c) { location.hash = 'a-' + c.dataset.open; return; }
+  const p = e.target.closest('.ph,.mini'); if (p) { const a = byId[p.dataset.a]; openViewer(albumList(a), +p.dataset.i, 'album'); }
+});
+document.getElementById('aPlay').addEventListener('click', () => { if (!cur) return; openViewer(albumList(cur), 0, 'album'); play(); });
+document.getElementById('bShuffle').addEventListener('click', () => openViewer(all, rnd(all.length), 'shuffle'));
+
+/* guess the moment */
+const dG = document.getElementById('dGame'), gEl = document.getElementById('game');
+const events = A.filter(a => a.group !== 'Extras' && a.id !== 'ghibli');
+const pool = events.flatMap(a => a.items.map((it, i) => ({a, it, i})).filter(x => x.it.k === 'p'));
+let gs = null;
+function newGame() { gs = {round: 0, score: 0, qs: shuffle(pool).slice(0, 10)}; ask(); dG.showModal(); }
+function ask() {
+  if (gs.round >= gs.qs.length) return endGame();
+  const q = gs.qs[gs.round];
+  const wrong = shuffle(events.filter(a => a !== q.a)).slice(0, 3);
+  const opts = shuffle([q.a, ...wrong]);
+  gEl.innerHTML = `<div class="vbar"><div class="score">Round ${gs.round + 1} of ${gs.qs.length} · score ${gs.score}</div><button class="x" type="button" data-gx aria-label="Close">✕</button></div>
+    <div class="gimg"><img data-s="${full(q.a, q.it)}" alt="Which moment is this?"></div>
+    <div><div class="score" style="margin-bottom:8px">Which moment is this?</div><div class="opts">${opts.map(o => `<button class="opt" type="button" data-ans="${o.id}">${esc(o.title)}</button>`).join('')}</div></div>`;
+}
+function endGame() {
+  const s = gs.score, msg = s >= 9 ? 'Memory champion. Nothing gets past you.' : s >= 6 ? 'Not bad at all. Most of it is still in there.' : s >= 3 ? 'Hmm. We clearly need to look at these more often.' : 'Did you even come to these? Play again.';
+  gEl.innerHTML = `<div class="vbar"><div class="score">Game over</div><button class="x" type="button" data-gx aria-label="Close">✕</button></div>
+    <div class="end"><div class="big">${s}/${gs.qs.length}</div><p class="score">${msg}</p><button class="btn" type="button" data-again style="background:#fff;color:#8c1d45">Play again</button></div><div></div>`;
+}
+gEl.addEventListener('click', e => {
+  if (e.target.closest('[data-gx]')) return dG.close();
+  if (e.target.closest('[data-again]')) { gs = {round: 0, score: 0, qs: shuffle(pool).slice(0, 10)}; return ask(); }
+  const b = e.target.closest('[data-ans]'); if (!b || gs.locked) return;
+  const q = gs.qs[gs.round], ok = b.dataset.ans === q.a.id;
+  gs.locked = true; if (ok) gs.score++;
+  b.classList.add(ok ? 'ok' : 'no');
+  if (!ok) gEl.querySelector(`[data-ans="${q.a.id}"]`).classList.add('ok');
+  setTimeout(() => { gs.locked = false; gs.round++; ask(); }, ok ? 700 : 1400);
+});
+document.getElementById('bGame').addEventListener('click', newGame);
+
+/* photo booth */
+const dB = document.getElementById('dBooth'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
+const load = src => getURL(src).then(u => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = u; })).catch(() => null);
+async function strip() {
+  const W = 600, P = 34, S = W - P * 2, H = P + 4 * (S + 20) + 120;
+  cv.width = W; cv.height = H;
+  cx.fillStyle = '#fffdfb'; cx.fillRect(0, 0, W, H);
+  const xs = shuffle(photos.filter(x => x.a.group !== 'Extras')).slice(0, 4);
+  const ims = await Promise.all(xs.map(x => load(full(x.a, x.it))));
+  ims.forEach((im, k) => {
+    const y = P + k * (S + 20);
+    cx.fillStyle = '#eee'; cx.fillRect(P, y, S, S);
+    if (!im) return;
+    const r = Math.max(S / im.width, S / im.height), w = im.width * r, h = im.height * r;
+    cx.save(); cx.beginPath(); cx.rect(P, y, S, S); cx.clip(); cx.drawImage(im, P + (S - w) / 2, y + (S - h) / 2, w, h); cx.restore();
+  });
+  const d = new Date();
+  cx.fillStyle = '#8c1d45'; cx.textAlign = 'center';
+  cx.font = '64px Shrikhand, Georgia, serif'; cx.fillText(NAME, W / 2, H - 52);
+  cx.font = '700 30px Caveat, cursive'; cx.fillStyle = '#7a4a5c';
+  cx.fillText(d.toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'}), W / 2, H - 16);
+}
+document.getElementById('bBooth').addEventListener('click', () => { dB.showModal(); strip(); });
+document.getElementById('bAgain').addEventListener('click', strip);
+document.getElementById('bX').addEventListener('click', () => dB.close());
+document.getElementById('bSave').addEventListener('click', () => {
+  try { const a = document.createElement('a'); a.href = cv.toDataURL('image/jpeg', .9); a.download = 'photo-strip.jpg'; a.click(); }
+  catch (e) { alert('Long-press the strip to save it.'); }
+});
+
+route();
+const lb = document.getElementById('lockBtn');
+if (window.LOCKED) { lb.hidden = false; lb.addEventListener('click', () => Lock.forget()); }
+};
+if (window.LOCKED) Lock.open().then(() => Lock.fetchText('d.bin')).then(t => boot(JSON.parse(t)));
+else boot(window.ALBUMS || []);
+}
+</script>
+</body>
+</html>

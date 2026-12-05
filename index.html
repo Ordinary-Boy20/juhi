@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;min-height:100%;background:#fdeef2}@media(prefers-color-scheme:dark){html,body{background:#22101a}}</style>
+</head>
+<body>
+<script src="lock.js"></script>
+<script>
+Lock.open()
+  .then(() => Lock.fetchText('s.bin'))
+  .then(html => { document.open(); document.write(html); document.close(); })
+  .catch(e => console.error(e));
+</script>
+</body>
+</html>
